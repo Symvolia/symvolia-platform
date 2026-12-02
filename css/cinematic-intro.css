@@ -157,6 +157,8 @@ html.is-cine .sound-toggle {
   left: 50%;
   top: 50%;
   z-index: 0;
+  /* the corona artwork sits on pure #000: screen blends it into the page black (no visible square) */
+  mix-blend-mode: screen;
   width: var(--emblem-field);
   height: var(--emblem-field);
   transform: translate(-50%, -50%);
