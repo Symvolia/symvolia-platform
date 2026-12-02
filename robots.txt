@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /share.html
+Disallow: /assets/covers/download-uruk.html
+
+Sitemap: https://symvolia.xyz/sitemap.xml
