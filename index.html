@@ -326,6 +326,7 @@ h1.me{font-size:clamp(15px,1.1vw + 11px,22px)}
 @media (min-width:641px){.cine__wordmark{font-size:clamp(3.4rem,6.4vw,5rem)!important}}
 @media (orientation:landscape) and (max-height:560px){.cine__wordmark{font-size:clamp(2.4rem,11vh,3.4rem)!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MusicGroup","@id":"https://symvolia.xyz/#artist","name":"Symvolia","url":"https://symvolia.xyz/","image":"https://symvolia.xyz/a/emblem.png","description":"Producer, DJ and live artist from Northern Italy. Research and exploration of the inner realms through sound.","genre":"Electronic music","foundingLocation":{"@type":"Place","name":"Northern Italy"},"member":{"@type":"Person","name":"Nicolò Peruzzi","url":"https://www.npdevelopment.xyz/"},"sameAs":["https://soundcloud.com/symvolia","https://symvolia.bandcamp.com/","https://www.instagram.com/symvolia/"]},{"@type":"WebSite","@id":"https://symvolia.xyz/#website","name":"Symvolia","url":"https://symvolia.xyz/","about":{"@id":"https://symvolia.xyz/#artist"}}]}</script>
 </head>
 <body>
 <div id="bg"><canvas id="gl" aria-hidden="true"></canvas></div><div id="grain"></div>
@@ -712,7 +713,7 @@ let realm='Releases',items=[],nodes=[],rot=0,rotT=0,act=-1;
 function setRealm(name){
   realm=name;$('realms').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.r===name);b.setAttribute('aria-current',b.dataset.r===name?'true':'false');});
   nodes.forEach(n=>n.remove());items=REALMS[name];
-  nodes=items.map((it,i)=>{const d=document.createElement('button');d.className='it';d.innerHTML=`<img src="${it.c}" alt="">`;
+  nodes=items.map((it,i)=>{const d=document.createElement('button');d.className='it';d.innerHTML=`<img src="${it.c}" alt="${it.t} — cover">`;
     d.setAttribute('aria-label',it.t);d.addEventListener('click',()=>{if(dragMoved)return;if(i===act)openRel(i);else turnTo(i);});dial.appendChild(d);img(it.c);return d;});
   act=-1;rot=rotT=0;turnTo(0,true);
 }
